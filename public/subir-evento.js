@@ -69,6 +69,7 @@ form.addEventListener('submit', async (e) => {
     form.reset();
     successEl.textContent = '¡Gracias! Recibimos tu evento y lo revisaremos antes de publicarlo.';
     successEl.hidden = false;
+    if (window.mrgntTrack) window.mrgntTrack('event_submit');
   } catch {
     errorEl.textContent = 'No se pudo enviar el evento. Revisa tu conexión e inténtalo de nuevo.';
     errorEl.hidden = false;

@@ -1,3 +1,11 @@
+// Load site analytics (see analytics.js) from the same folder as this script.
+(function () {
+  var me = document.currentScript;
+  var s = document.createElement('script');
+  s.src = me && me.src ? me.src.replace(/nav\.js(\?.*)?$/, 'analytics.js') : '/analytics.js';
+  document.head.appendChild(s);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('nav-menu');

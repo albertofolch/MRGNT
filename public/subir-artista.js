@@ -115,6 +115,7 @@ form.addEventListener('submit', async (e) => {
     spotifyPreviewEl.hidden = true;
     successEl.textContent = '¡Gracias! Recibimos tu propuesta y la revisaremos antes de publicarla.';
     successEl.hidden = false;
+    if (window.mrgntTrack) window.mrgntTrack('artist_submit');
   } catch {
     errorEl.textContent = 'No se pudo enviar el artista. Revisa tu conexión e inténtalo de nuevo.';
     errorEl.hidden = false;
