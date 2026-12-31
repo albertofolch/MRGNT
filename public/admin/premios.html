@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premios 2026 — MRGNT admin</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body data-admin>
+
+<div class="admin-shell">
+  <div class="admin-heading">
+    <h1 id="form-heading">NUEVO NOMINADO</h1>
+  </div>
+
+  <form class="card admin-form" id="nominee-form">
+    <p class="admin-error" id="nominee-error" role="alert" hidden></p>
+    <div class="admin-field">
+      <label for="nominee-category">Categoría</label>
+      <select class="admin-select" id="nominee-category" required></select>
+    </div>
+    <div class="admin-form-row">
+      <div class="admin-field">
+        <label for="nominee-name">Nombre</label>
+        <input class="admin-input" type="text" id="nominee-name" maxlength="120" required>
+        <p class="admin-hint">Artista, persona, colectivo o espacio. Escríbelo siempre igual: así se cuentan sus dos nominaciones máximas.</p>
+      </div>
+      <div class="admin-field">
+        <label for="nominee-work">Obra (opcional)</label>
+        <input class="admin-input" type="text" id="nominee-work" maxlength="200">
+        <p class="admin-hint">Canción, disco, concierto, serie o pieza nominada.</p>
+      </div>
+    </div>
+    <div class="admin-field">
+      <label for="nominee-link">Enlace (opcional)</label>
+      <input class="admin-input" type="url" id="nominee-link" placeholder="https://...">
+      <p class="admin-hint">Dónde escuchar o ver su trabajo: Spotify, YouTube, Instagram…</p>
+    </div>
+    <div class="admin-field">
+      <label for="nominee-image">Imagen (opcional)</label>
+      <input class="admin-input" type="file" id="nominee-image" accept="image/jpeg,image/png,image/webp,image/gif">
+      <p class="admin-hint">JPEG, PNG, WEBP o GIF, máx. 5 MB. Se muestra cuadrada.</p>
+      <div class="admin-media-current" id="nominee-image-current" hidden>
+        <img id="nominee-image-preview" alt="Imagen actual">
+        <div class="admin-checkbox-row">
+          <input type="checkbox" id="nominee-image-remove">
+          <label for="nominee-image-remove">Quitar imagen</label>
+        </div>
+      </div>
+    </div>
+    <div class="admin-checkbox-row">
+      <input type="checkbox" id="nominee-published">
+      <label for="nominee-published">Publicado (visible en la página)</label>
+    </div>
+    <div class="admin-form-actions">
+      <button type="submit" class="btn btn-secondary btn-md" id="nominee-submit">Guardar nominado</button>
+      <button type="button" class="admin-btn-link" id="nominee-cancel" hidden>Cancelar edición</button>
+    </div>
+  </form>
+
+  <div class="admin-heading"><h2>NOMINADOS</h2></div>
+  <div id="nominees-list"></div>
+
+  <div class="admin-heading"><h2>CORREOS REGISTRADOS</h2></div>
+  <p class="admin-hint" id="signups-summary"></p>
+  <p class="admin-hint" id="signups-sources"></p>
+  <div class="admin-form-actions" style="margin-top:16px">
+    <button type="button" class="btn btn-secondary btn-md" id="signups-download" disabled>Descargar CSV</button>
+  </div>
+</div>
+
+<script type="module" src="/admin/premios.js"></script>
+</body>
+</html>

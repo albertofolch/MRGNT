@@ -356,3 +356,8 @@ body[data-admin] { min-height: 100vh; }
 .admin-error { border: 3px solid var(--acento); padding: 8px 12px; }
 .admin-error:empty { display: none; }
 .admin-modal-close { font-family: var(--font-mono); }
+
+/* Premios */
+.admin-premios-category { margin-bottom: var(--espacio-3); }
+.admin-premios-category h3 { font-family: var(--font-mono); font-weight: 400; font-size: var(--text-md); letter-spacing: 2px; margin: 0 0 var(--espacio-1); padding-bottom: 4px; border-bottom: var(--filete) solid var(--borde); }
+#nominees-list { margin-bottom: 48px; }

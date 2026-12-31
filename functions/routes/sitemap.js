@@ -11,6 +11,7 @@ const STATIC_PAGES = [
   { path: '/noticias.html', changefreq: 'daily', priority: '0.8' },
   { path: '/eventos.html', changefreq: 'daily', priority: '0.8' },
   { path: '/artistas.html', changefreq: 'weekly', priority: '0.6' },
+  { path: '/premios.html', changefreq: 'weekly', priority: '0.8' },
   { path: '/convocatoria.html', changefreq: 'monthly', priority: '0.5' },
 ];
 

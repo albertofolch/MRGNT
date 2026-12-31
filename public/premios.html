@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premios 2026 — MRGNT</title>
+<meta name="description" content="12 premios para la música, las artes visuales y la comunidad que hicieron el primer año de MRGNT. Votación del 1 al 21 de febrero de 2027.">
+<link rel="canonical" href="https://www.mrgnt.mx/premios.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MRGNT">
+<meta property="og:title" content="Premios MRGNT 2026">
+<meta property="og:description" content="12 premios para la música, las artes visuales y la comunidad que hicieron el primer año de MRGNT. Votación del 1 al 21 de febrero de 2027.">
+<meta property="og:url" content="https://www.mrgnt.mx/premios.html">
+<meta property="og:image" content="https://www.mrgnt.mx/assets/mrgnt-logo-principal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="premios">
+<div class="container">
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><img src="assets/mrgnt-logo-tinta.png" alt="MRGNT" class="nav-logo"></a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <div class="nav-menu" id="nav-menu">
+    <div class="nav-links">
+      <a href="index.html#inicio" class="nav-link" data-page="inicio">Inicio</a>
+      <a href="noticias.html" class="nav-link" data-page="noticias">Noticias</a>
+      <a href="eventos.html" class="nav-link" data-page="eventos">Eventos</a>
+      <a href="artistas.html" class="nav-link" data-page="artistas">Artistas</a>
+      <a href="premios.html" class="nav-link" data-page="premios">Premios</a>
+      <a href="https://www.passline.com/eventos/mrgnt-capitulo-viii" class="nav-link" target="_blank" rel="noopener">Boletos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<section class="mr-zona--tinta premios-hero">
+  <div class="premios-hero-copy">
+    <span class="antetitulo">Primera edición</span>
+    <h1>Premios 2026</h1>
+    <p>12 premios para la música, las artes visuales y la comunidad que hicieron el primer año.</p>
+    <p class="premios-lema">MRGNT nomina. La gente vota. Se entregan en vivo.</p>
+    <div class="hero-actions">
+      <a href="#avisame" class="btn btn-lg">Avísame para votar</a>
+      <a href="#categorias" class="btn btn-ghost btn-lg">Ver categorías</a>
+    </div>
+  </div>
+  <img src="assets/mrgnt-logo-amarillo.png" alt="MRGNT" class="premios-hero-logo">
+</section>
+<div class="mr-senal premios-senal" aria-hidden="true"></div>
+
+<!-- CATEGORÍAS -->
+<section class="section section-page" id="categorias">
+  <span class="antetitulo">01 · Música</span>
+  <h2 class="premios-titulo">Seis premios para la música</h2>
+  <div class="premios-grid">
+    <article class="premio" data-category="artista">
+      <span class="premio-numero">01</span>
+      <h3>Artista del año</h3>
+      <p>El proyecto con el año más completo: lo que lanzó, lo que tocó y cómo creció.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="cancion">
+      <span class="premio-numero">02</span>
+      <h3>Canción del año</h3>
+      <p>Una canción publicada en 2026, como sencillo o dentro de un disco.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="disco">
+      <span class="premio-numero">03</span>
+      <h3>Disco o EP del año</h3>
+      <p>El proyecto completo, publicado durante 2026.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="acto-en-vivo">
+      <span class="premio-numero">04</span>
+      <h3>Acto en vivo del año</h3>
+      <p>Quien mejor sonó en vivo a lo largo del año, sumando todos sus conciertos.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="presentacion">
+      <span class="premio-numero">05</span>
+      <h3>Presentación en vivo del año</h3>
+      <p>Una sola noche: el concierto de 2026 que nadie olvida.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="artista-mrgnt">
+      <span class="premio-numero">06</span>
+      <h3>Artista MRGNT</h3>
+      <p>Empezó como emergente y ya se graduó: hoy tiene un público propio.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <span class="antetitulo">02 · Artes visuales</span>
+  <h2 class="premios-titulo">Cuatro premios para las artes visuales</h2>
+  <div class="premios-grid premios-grid--dos">
+    <article class="premio" data-category="pintor">
+      <span class="premio-numero">07</span>
+      <h3>Pintor del año</h3>
+      <p>Por la pintura que hizo o mostró en 2026, en cualquier técnica.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="escultor">
+      <span class="premio-numero">08</span>
+      <h3>Escultor del año</h3>
+      <p>Por su trabajo en volumen: escultura, objeto o instalación.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="fotografo">
+      <span class="premio-numero">09</span>
+      <h3>Fotógrafo del año</h3>
+      <p>Por una serie o por su trabajo del año. También cuenta la foto de concierto.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="diseno-moda">
+      <span class="premio-numero">10</span>
+      <h3>Diseño o moda del año</h3>
+      <p>Un cartel, una portada, una prenda o una colección de 2026.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+  </div>
+</section>
+
+<section class="section mr-zona--amarillo">
+  <span class="antetitulo">03 · Comunidad</span>
+  <h2 class="premios-titulo">Dos premios para quien hace posible la escena</h2>
+  <div class="premios-grid premios-grid--dos">
+    <article class="premio" data-category="venue">
+      <span class="premio-numero">11</span>
+      <h3>Venue o espacio</h3>
+      <p>El foro, bar, galería o estudio que le abrió la puerta al arte emergente.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+    <article class="premio" data-category="mrgnt">
+      <span class="premio-numero">12</span>
+      <h3><span class="premio-mrgnt">mrGNT</span> del año</h3>
+      <p>La persona o el colectivo que impulsa al arte emergente.</p>
+      <ul class="premio-nominados" hidden></ul>
+    </article>
+  </div>
+</section>
+
+<!-- REGLAS -->
+<section class="section section-cream">
+  <span class="antetitulo">04 · Nominar</span>
+  <h2 class="premios-titulo">Cómo elegimos a los nominados</h2>
+  <dl class="premios-lista">
+    <div class="premios-fila"><dt>Toda la escena cuenta</dt><dd>No hace falta haber tocado o expuesto en un capítulo de MRGNT.</dd></div>
+    <div class="premios-fila"><dt>El trabajo es de 2026</dt><dd>Se publicó o se presentó entre el 1 de enero y el 31 de diciembre.</dd></div>
+    <div class="premios-fila"><dt>Hasta cinco por categoría</dt><dd>Son 60 lugares como máximo en las 12 categorías.</dd></div>
+    <div class="premios-fila"><dt>Máximo dos nominaciones</dt><dd>Nadie aparece en más de dos categorías en total.</dd></div>
+  </dl>
+</section>
+
+<!-- VOTAR -->
+<section class="section section-page">
+  <span class="antetitulo">05 · Votar</span>
+  <h2 class="premios-titulo">Votar toma un par de minutos</h2>
+  <dl class="premios-lista">
+    <div class="premios-fila"><dt>1 · Entra a mrgnt.mx</dt><dd>La votación abre el 1 de febrero de 2027.</dd></div>
+    <div class="premios-fila"><dt>2 · Escucha y mira</dt><dd>Cada nominado aparece con su canción, su obra o su trabajo, en orden aleatorio.</dd></div>
+    <div class="premios-fila"><dt>3 · Elige</dt><dd>Un voto por categoría. Puedes dejar categorías en blanco y votar solo en las que conoces.</dd></div>
+    <div class="premios-fila"><dt>4 · Confirma tu correo</dt><dd>El voto cuenta al abrir el enlace que te llega. El newsletter es opcional.</dd></div>
+  </dl>
+</section>
+
+<!-- EL PREMIO -->
+<section class="section section-cream">
+  <span class="antetitulo">06 · El premio</span>
+  <h2 class="premios-titulo">Qué se lleva cada quien</h2>
+  <dl class="premios-lista">
+    <div class="premios-fila"><dt>Todos los nominados</dt><dd>Imagen propia para redes, perfil en el directorio de mrgnt.mx y mención en el newsletter especial.</dd></div>
+    <div class="premios-fila"><dt>Quien gana</dt><dd>Una estatuilla de Fernando Aramoni y una nota propia en mrgnt.mx e Instagram.</dd></div>
+    <div class="premios-fila"><dt>Quien gana en música</dt><dd>Además, un miércoles del Jam MRGNT dedicado a su proyecto, con el artista en el chat.</dd></div>
+  </dl>
+</section>
+
+<!-- CALENDARIO -->
+<section class="section section-page">
+  <span class="antetitulo">07 · Calendario</span>
+  <h2 class="premios-titulo">Enero y febrero de 2027</h2>
+  <dl class="premios-lista">
+    <div class="premios-fila"><dt>1 a 31 de enero</dt><dd>Presentamos a los nominados.</dd></div>
+    <div class="premios-fila"><dt>1 a 21 de febrero</dt><dd>Votación abierta.</dd></div>
+    <div class="premios-fila"><dt>Sábado 27 de febrero</dt><dd>Anunciamos a los ganadores en vivo, en el Capítulo IX.</dd></div>
+  </dl>
+</section>
+
+<!-- REGISTRO -->
+<section class="section mr-zona--tinta" id="avisame">
+  <span class="antetitulo">08 · Avísame</span>
+  <h2 class="premios-titulo">Que no se te pase la votación</h2>
+  <p class="premios-intro">Déjanos tu correo y te escribimos cuando abra.</p>
+  <form id="premios-form" class="submit-form premios-form">
+    <p class="submit-message" id="premios-error" role="alert" hidden></p>
+    <p class="submit-message submit-message-success" id="premios-success" role="status" hidden></p>
+    <input type="text" id="premios-website" name="website" class="submit-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="submit-field">
+      <label for="premios-email">Tu correo</label>
+      <input class="submit-input" type="email" id="premios-email" autocomplete="email" maxlength="254" required>
+    </div>
+    <label class="premios-check"><input type="checkbox" id="premios-newsletter"> <span>También quiero recibir el newsletter de MRGNT (opcional)</span></label>
+    <button type="submit" class="btn btn-md" id="premios-submit">Avísame</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <a href="index.html" class="mrgnt-logo mrgnt-logo--tinta footer-logo"><img src="assets/mrgnt-logo-tinta.png" alt="MRGNT"><span class="mrgnt-logo__leyenda">Festival de música y arte contemporáneo</span></a>
+  <div class="footer-links">
+    <a href="index.html#inicio">Inicio</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="artistas.html">Artistas</a>
+    <a href="premios.html">Premios</a>
+    <a href="convocatoria.html">Convocatoria</a>
+  </div>
+  <span class="footer-copy">© 2026 MRGNT</span>
+</footer>
+
+</div>
+<script src="nav.js"></script>
+<script src="premios.js"></script>
+</body>
+</html>

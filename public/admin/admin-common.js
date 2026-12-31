@@ -58,6 +58,7 @@ export function renderAdminNav(active, role) {
   if (role === 'admin') links.push(['/admin/artist-submissions.html', 'artist-submissions', 'Solicitudes de artistas']);
   if (role === 'admin') links.push(['/admin/events.html', 'events', 'Eventos']);
   if (role === 'admin') links.push(['/admin/event-submissions.html', 'submissions', 'Solicitudes de eventos']);
+  if (role === 'admin') links.push(['/admin/premios.html', 'premios', 'Premios']);
   links.push(['/admin/articles.html', 'articles', 'Noticias']);
   if (role === 'admin') links.push(['/admin/users.html', 'users', 'Usuarios']);
 
