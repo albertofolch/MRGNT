@@ -13,6 +13,8 @@ const STATIC_PAGES = [
   { path: '/artistas.html', changefreq: 'weekly', priority: '0.6' },
   { path: '/premios.html', changefreq: 'weekly', priority: '0.8' },
   { path: '/convocatoria.html', changefreq: 'monthly', priority: '0.5' },
+  { path: '/privacidad.html', changefreq: 'yearly', priority: '0.2' },
+  { path: '/terminos.html', changefreq: 'yearly', priority: '0.2' },
 ];
 
 function urlEntry({ loc, lastmod, changefreq, priority }) {

@@ -6,7 +6,7 @@ Built from the [MRGNT design system](https://claude.ai/code/artifact/4e73a9ea-23
 
 ## Structure
 
-- `public/` — the public site (`index.html`, `noticias.html`, `eventos.html`, `eventos-archivo.html` (past events, newest first), `artistas.html`, `premios.html`, `convocatoria.html`, their renderer scripts, `styles.css`, `nav.js`, `assets/logo.png`) and the `admin/` panel (login, dashboard, CRUD pages for artistas/eventos/noticias). Renderer scripts fetch content from the API at `/api/*` instead of hardcoded data.
+- `public/` — the public site (`index.html`, `noticias.html`, `eventos.html`, `eventos-archivo.html` (past events, newest first), `artistas.html`, `premios.html`, `convocatoria.html`, `privacidad.html`, `terminos.html`, their renderer scripts, `styles.css`, `nav.js`, `assets/logo.png`) and the `admin/` panel (login, dashboard, CRUD pages for artistas/eventos/noticias). Renderer scripts fetch content from the API at `/api/*` instead of hardcoded data.
 - `functions/` — the Cloud Function (Express app): routes (`functions/routes/*`), Firestore/Auth/Storage access via `firebase-admin`, secrets (`functions/secrets.js` — Spotify and Google Maps API credentials), and one-off migration/backfill scripts (`functions/scripts/*`).
 - `firestore.rules`, `firestore.indexes.json`, `storage.rules` — Firestore and Storage security rules and indexes.
 - `dev-local.js` — a tiny static file server for local iteration; proxies `/api/*` requests to the deployed dev environment instead of running functions locally.
@@ -36,6 +36,8 @@ Each noticia has: Título, Categoría, Fecha, Autor, Resumen (short excerpt show
 **Caching.** Public pages and the `/api/articles`, `/api/events`, `/api/artists` and `/api/meta` lists are cached by Firebase Hosting's CDN for up to 5 minutes (`functions/lib/cache.js`), which keeps Firestore reads flat as traffic grows. Edits, publishes and deletions can take up to 5 minutes to show on the public site. The admin panel is never cached and always shows changes immediately.
 
 **Premios 2026.** `/premios.html` presents the 12 categories; its text is static HTML and `premios.js` adds the published nominees from `/api/premios`, in random order. Nominees are managed in `/admin/premios.html` and start as drafts, so they can be loaded before being announced. The API enforces the rules: up to 5 nominees per category and 2 nominations per name (accents and capitals are ignored). Category ids live in `functions/constants.js` and must match the `data-category` attributes in the page. The sign-up form stores email, optional newsletter consent and the channel (`utm_source` or `ref` in the link, e.g. `/premios.html?ref=instagram`) in `premios_signups`; admins can download it as CSV. Emails are not verified, and voting is not built yet.
+
+**Legal pages.** `/privacidad.html` and `/terminos.html` describe what the site actually collects and which providers it uses. Update them whenever a form, analytics, pixel or email provider is added. Any `[PENDIENTE: …]` text must be filled in before deploying.
 
 Each artista has an optional Spotify link — pick a result from the built-in Spotify search or paste an artist ID/URL — which powers the artist photo, Spotify player, and top tracks on their public page.
 
