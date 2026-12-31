@@ -1009,6 +1009,5 @@ body[data-page="inicio"] #noticias-posts.posts-grid .post-card {
 .legal-texto { max-width: 760px; }
 .legal-texto h2 { margin-top: var(--espacio-2); }
 .legal-texto ul { display: flex; flex-direction: column; gap: var(--espacio-1); }
-.legal-texto a, .legal-texto mark { overflow-wrap: anywhere; }
-.legal-texto mark { background: var(--amarillo-estrella); color: var(--tinta); }
+.legal-texto a { overflow-wrap: anywhere; }
 .legal-nota { font-size: var(--text-base); line-height: 1.35; margin: 0; }

@@ -37,7 +37,7 @@ Each noticia has: Título, Categoría, Fecha, Autor, Resumen (short excerpt show
 
 **Premios 2026.** `/premios.html` presents the 12 categories; its text is static HTML and `premios.js` adds the published nominees from `/api/premios`, in random order. Nominees are managed in `/admin/premios.html` and start as drafts, so they can be loaded before being announced. The API enforces the rules: up to 5 nominees per category and 2 nominations per name (accents and capitals are ignored). Category ids live in `functions/constants.js` and must match the `data-category` attributes in the page. The sign-up form stores email, optional newsletter consent and the channel (`utm_source` or `ref` in the link, e.g. `/premios.html?ref=instagram`) in `premios_signups`; admins can download it as CSV. Emails are not verified, and voting is not built yet.
 
-**Legal pages.** `/privacidad.html` and `/terminos.html` describe what the site actually collects and which providers it uses. Update them whenever a form, analytics, pixel or email provider is added. Any `[PENDIENTE: …]` text must be filled in before deploying.
+**Legal pages.** `/privacidad.html` and `/terminos.html` describe what the site actually collects and which providers it uses. Update them whenever a form, analytics, pixel or email provider is added.
 
 Each artista has an optional Spotify link — pick a result from the built-in Spotify search or paste an artist ID/URL — which powers the artist photo, Spotify player, and top tracks on their public page.
 
