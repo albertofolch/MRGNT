@@ -1039,3 +1039,4 @@ body[data-page="inicio"] #noticias-posts.posts-grid .post-card {
   .votar-opciones { grid-template-columns: minmax(0, 1fr); }
   .votar-enviar { padding: var(--espacio-3) var(--espacio-2); }
 }
+.premios-votar { margin-top: var(--espacio-3); }
