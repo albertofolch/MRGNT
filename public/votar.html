@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vota en los Premios 2026 — MRGNT</title>
+<meta name="description" content="Vota en los Premios MRGNT 2026 del 1 al 21 de febrero de 2027. Un voto por categoría, confirmado por correo.">
+<link rel="canonical" href="https://www.mrgnt.mx/votar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MRGNT">
+<meta property="og:title" content="Vota en los Premios MRGNT 2026">
+<meta property="og:description" content="Vota en los Premios MRGNT 2026 del 1 al 21 de febrero de 2027. Un voto por categoría, confirmado por correo.">
+<meta property="og:url" content="https://www.mrgnt.mx/votar.html">
+<meta property="og:image" content="https://www.mrgnt.mx/assets/mrgnt-logo-principal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="premios">
+<div class="container">
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><img src="assets/mrgnt-logo-tinta.png" alt="MRGNT" class="nav-logo"></a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <div class="nav-menu" id="nav-menu">
+    <div class="nav-links">
+      <a href="index.html#inicio" class="nav-link" data-page="inicio">Inicio</a>
+      <a href="noticias.html" class="nav-link" data-page="noticias">Noticias</a>
+      <a href="eventos.html" class="nav-link" data-page="eventos">Eventos</a>
+      <a href="artistas.html" class="nav-link" data-page="artistas">Artistas</a>
+      <a href="premios.html" class="nav-link" data-page="premios">Premios</a>
+      <a href="https://www.passline.com/eventos/mrgnt-capitulo-viii" class="nav-link" target="_blank" rel="noopener">Boletos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<section class="page-header">
+  <a href="premios.html" class="noticia-back">← Los Premios</a>
+  <h1>Vota</h1>
+  <p>Elige un nominado por categoría y confirma tu correo. Puedes dejar categorías en blanco. Votación del 1 al 21 de febrero.</p>
+</section>
+
+<!-- BOLETA -->
+<section class="page-content">
+  <p class="votar-prueba" id="votar-test" hidden>Sitio de prueba: estos votos no cuentan.</p>
+  <div class="votar-estado" id="votar-status" role="status"><p>Cargando nominados…</p></div>
+
+  <form id="votar-form" class="votar-form" hidden>
+    <div id="votar-categories"></div>
+
+    <div class="mr-zona--tinta votar-enviar">
+      <h2 class="premios-titulo">Confirma tu voto</h2>
+      <p id="votar-count" aria-live="polite"></p>
+      <input type="text" id="votar-website" name="website" class="submit-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="submit-field">
+        <label for="votar-email">Tu correo</label>
+        <input class="submit-input" type="email" id="votar-email" autocomplete="email" maxlength="254" required>
+      </div>
+      <label class="premios-check"><input type="checkbox" id="votar-newsletter"> <span>También quiero recibir el newsletter de MRGNT (opcional)</span></label>
+      <p class="legal-nota">Te enviaremos un enlace para confirmar. Tu voto cuenta cuando lo abras y después no se puede cambiar. Consulta el <a href="privacidad.html">aviso de privacidad</a> y los <a href="terminos.html">términos y condiciones</a>.</p>
+      <p class="submit-message" id="votar-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-lg" id="votar-submit">Enviar voto</button>
+    </div>
+  </form>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <a href="index.html" class="mrgnt-logo mrgnt-logo--tinta footer-logo"><img src="assets/mrgnt-logo-tinta.png" alt="MRGNT"><span class="mrgnt-logo__leyenda">Festival de música y arte contemporáneo</span></a>
+  <div class="footer-links">
+    <a href="index.html#inicio">Inicio</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="artistas.html">Artistas</a>
+    <a href="premios.html">Premios</a>
+    <a href="convocatoria.html">Convocatoria</a>
+    <a href="privacidad.html">Aviso de privacidad</a>
+    <a href="terminos.html">Términos y condiciones</a>
+  </div>
+  <span class="footer-copy">© 2026 MRGNT</span>
+</footer>
+
+</div>
+<script src="nav.js"></script>
+<script src="votar.js"></script>
+</body>
+</html>

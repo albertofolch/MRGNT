@@ -1011,3 +1011,31 @@ body[data-page="inicio"] #noticias-posts.posts-grid .post-card {
 .legal-texto ul { display: flex; flex-direction: column; gap: var(--espacio-1); }
 .legal-texto a { overflow-wrap: anywhere; }
 .legal-nota { font-size: var(--text-base); line-height: 1.35; margin: 0; }
+
+/* VOTAR */
+.votar-prueba { background: var(--amarillo-estrella); color: var(--tinta); border: var(--filete) solid var(--borde); padding: 12px var(--espacio-2); margin: 0 0 var(--espacio-3); }
+.votar-estado { max-width: 760px; font-size: var(--text-md); line-height: 1.35; }
+.votar-estado h2 { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.05; letter-spacing: var(--tracking-londrina-min); text-transform: uppercase; color: var(--texto-titular); margin: 0; }
+.votar-estado p { margin: var(--espacio-1) 0 var(--espacio-2); overflow-wrap: anywhere; }
+.votar-form { max-width: 960px; }
+.votar-categoria { border: 0; border-top: var(--filete) solid var(--borde); margin: 0 0 48px; padding: var(--espacio-2) 0 0; min-width: 0; scroll-margin-top: 72px; }
+.votar-categoria legend { float: left; width: 100%; padding: 0; margin-bottom: var(--espacio-2); font-family: var(--font-display); font-weight: 900; font-size: var(--text-xl); line-height: 1.05; letter-spacing: var(--tracking-londrina-min); text-transform: uppercase; color: var(--texto-titular); }
+.votar-categoria legend .premio-numero { font-size: var(--text-2xl); }
+.votar-opciones { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio-2); }
+.votar-opcion { display: flex; align-items: stretch; border: var(--filete) solid var(--borde); min-width: 0; }
+.votar-opcion label { flex: 1; display: flex; align-items: center; gap: 12px; padding: 12px; cursor: pointer; min-width: 0; }
+.votar-opcion input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--tinta); }
+.votar-opcion img { width: 72px; height: 72px; object-fit: cover; flex-shrink: 0; }
+.votar-opcion strong { font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 1.05; letter-spacing: 1px; }
+.votar-opcion > a { display: flex; align-items: center; padding: 12px; text-transform: uppercase; }
+.votar-opcion:has(input:checked) { background: var(--amarillo-estrella); }
+.votar-opcion:has(input:focus-visible) { outline: 3px solid var(--indigo); outline-offset: 2px; }
+.votar-opcion--blanco:has(input:checked) { background: transparent; }
+.votar-opcion--invita { border-width: 4px; }
+.votar-enviar { padding: var(--espacio-3); display: flex; flex-direction: column; gap: var(--espacio-2); align-items: stretch; position: relative; }
+.votar-enviar p { margin: 0; }
+.votar-enviar .btn { align-self: flex-start; }
+@media (max-width: 600px) {
+  .votar-opciones { grid-template-columns: minmax(0, 1fr); }
+  .votar-enviar { padding: var(--espacio-3) var(--espacio-2); }
+}

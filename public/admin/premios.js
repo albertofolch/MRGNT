@@ -12,6 +12,7 @@ const listEl = $('nominees-list');
 let categories = [];
 let nominees = [];
 let signups = [];
+let votes = [];
 let editingId = null;
 
 function el(tag, className, content) {
@@ -65,6 +66,19 @@ function startEdit(nominee) {
   window.scrollTo({ top: 0 });
 }
 
+// The link opens the ballot at the nominee's category; `ref` records who brought the vote.
+async function copyShareLink(nominee, button) {
+  const ref = nominee.name.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  const url = `${window.location.origin}/votar.html?nominado=${nominee.id}${ref ? `&ref=${ref}` : ''}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    button.textContent = 'Copiado';
+    setTimeout(() => { button.textContent = 'Copiar enlace'; }, 2000);
+  } catch {
+    prompt('Copia el enlace:', url);
+  }
+}
+
 function nomineeRow(nominee) {
   const row = el('div', 'admin-row');
   if (nominee.image) {
@@ -85,6 +99,13 @@ function nomineeRow(nominee) {
   row.appendChild(main);
 
   const actions = el('div', 'admin-row-actions');
+  if (nominee.published) {
+    const share = el('button', '', 'Copiar enlace');
+    share.type = 'button';
+    share.title = 'Enlace para que invite a votar';
+    share.addEventListener('click', () => copyShareLink(nominee, share));
+    actions.appendChild(share);
+  }
   const edit = el('button', '', 'Editar');
   edit.type = 'button';
   edit.addEventListener('click', () => startEdit(nominee));
@@ -203,23 +224,74 @@ function csvCell(value) {
   return `"${(/^[=+\-@]/.test(str) ? `'${str}` : str).replace(/"/g, '""')}"`;
 }
 
-$('signups-download').addEventListener('click', () => {
-  const rows = [
-    ['correo', 'newsletter', 'canal', 'fecha'],
-    ...signups.map((s) => [s.email, s.newsletter ? 'sí' : 'no', s.source, s.createdAt]),
-  ];
+function downloadCsv(filename, rows) {
   const csv = `\uFEFF${rows.map((r) => r.map(csvCell).join(',')).join('\r\n')}`;
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'premios-2026-correos.csv';
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$('signups-download').addEventListener('click', () => downloadCsv('premios-2026-correos.csv', [
+  ['correo', 'newsletter', 'verificado', 'canal', 'fecha'],
+  ...signups.map((s) => [s.email, s.newsletter ? 'sí' : 'no', s.verified ? 'sí' : 'no', s.source, s.createdAt]),
+]));
+
+async function loadVotes() {
+  const res = await apiFetch('/api/premios/votes');
+  if (!res.ok) throw new Error('No se pudieron cargar los votos');
+  const data = await res.json();
+  votes = data.votes;
+  const annulled = votes.filter((v) => v.annulled).length;
+  $('votes-summary').textContent = `${votes.length - annulled} votos confirmados · ${annulled} anulados`;
+  $('votes-download').disabled = !votes.length;
+
+  $('votes-results').replaceChildren(...data.results.filter((r) => r.nominees.length).map((result) => {
+    const category = categories.find((c) => c.id === result.id);
+    const top = result.nominees[0].votes;
+    const leaders = result.nominees.filter((n) => n.votes === top).length;
+    const section = el('section', 'admin-premios-category');
+    section.appendChild(el('h3', '', `${category.number} · ${category.title}${top > 0 && leaders > 1 ? ' — EMPATE' : ''}`));
+    const list = el('ol', 'admin-premios-results');
+    list.append(...result.nominees.map((n) => {
+      const item = el('li', n.votes === top && top > 0 ? 'admin-premios-leader' : '');
+      item.append(el('span', '', n.name), el('span', '', String(n.votes)));
+      return item;
+    }));
+    section.appendChild(list);
+    return section;
+  }));
+}
+
+$('votes-download').addEventListener('click', () => downloadCsv('premios-2026-votos.csv', [
+  ['correo', 'anulado', 'canal', 'confirmado', ...categories.map((c) => c.title)],
+  ...votes.map((v) => [v.email, v.annulled ? 'sí' : 'no', v.source, v.confirmedAt, ...categories.map((c) => v.choices[c.id])]),
+]));
+
+$('annul-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = $('annul-status');
+  const email = $('annul-email').value.trim().toLowerCase();
+  const vote = votes.find((v) => v.email === email);
+  if (!vote) {
+    status.textContent = 'No hay un voto confirmado con ese correo.';
+    return;
+  }
+  const action = vote.annulled ? 'Restaurar' : 'Anular';
+  if (!confirm(`¿${action} el voto de ${vote.email} (canal: ${vote.source})?`)) return;
+  const res = await apiFetch(`/api/premios/votes/${vote.id}`, { method: 'PUT', body: JSON.stringify({ annulled: !vote.annulled }) });
+  status.textContent = res.ok ? `Voto ${vote.annulled ? 'restaurado' : 'anulado'}.` : 'No se pudo cambiar el voto.';
+  if (res.ok) await loadVotes();
 });
 
 requireAdminSession(['admin']).then(async (session) => {
   if (!session) return;
   renderAdminNav('premios', session.role);
-  loadNominees().catch((err) => showError(err.message));
+  // Results use the category names that come with the nominees.
+  loadNominees()
+    .then(() => loadVotes().catch((err) => { $('votes-summary').textContent = err.message; }))
+    .catch((err) => showError(err.message));
   loadSignups().catch((err) => { $('signups-summary').textContent = err.message; });
 });

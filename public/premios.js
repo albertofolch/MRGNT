@@ -43,7 +43,20 @@ function nomineeItem(nominee) {
 // The page is complete without nominees, so a failed request just leaves them out.
 fetch('/api/premios')
   .then((res) => (res.ok ? res.json() : Promise.reject()))
-  .then(({ nominees }) => {
+  .then(({ nominees, voting }) => {
+    const now = Date.now();
+    const closed = now >= Date.parse(voting.closesAt);
+    const open = voting.test || (now >= Date.parse(voting.opensAt) && !closed);
+    const cta = document.getElementById('premios-cta');
+    if (open) {
+      cta.href = 'votar.html';
+      cta.textContent = 'Vota ahora';
+    } else if (closed) {
+      cta.hidden = true;
+    }
+    // «Avísame cuando abra» makes no sense once voting has started. Kept on the dev site.
+    if ((open || closed) && !voting.test) document.getElementById('avisame').hidden = true;
+
     document.querySelectorAll('.premio[data-category]').forEach((card) => {
       const own = shuffle(nominees.filter((n) => n.category === card.dataset.category));
       if (!own.length) return;

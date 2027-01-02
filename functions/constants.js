@@ -20,7 +20,10 @@ const PREMIOS_CATEGORIES = [
 ];
 const PREMIOS_MAX_PER_CATEGORY = 5;
 const PREMIOS_MAX_PER_NOMINEE = 2;
+// 1 to 21 February 2027, whole days in Mexico City. closesAt is the first moment it is closed.
+const PREMIOS_VOTING = { opensAt: '2027-02-01T00:00:00-06:00', closesAt: '2027-02-22T00:00:00-06:00' };
 
 module.exports = {
   DISCIPLINES, NOTICIAS_CATEGORIES, PREMIOS_CATEGORIES, PREMIOS_MAX_PER_CATEGORY, PREMIOS_MAX_PER_NOMINEE,
+  PREMIOS_VOTING,
 };

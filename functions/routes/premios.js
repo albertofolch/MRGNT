@@ -1,19 +1,16 @@
 const express = require('express');
-const crypto = require('crypto');
 const admin = require('firebase-admin');
 const { requireAdmin, resolveRole, decodeToken } = require('../auth');
-const { PREMIOS_CATEGORIES, PREMIOS_MAX_PER_CATEGORY, PREMIOS_MAX_PER_NOMINEE } = require('../constants');
+const { PREMIOS_CATEGORIES, PREMIOS_MAX_PER_CATEGORY, PREMIOS_MAX_PER_NOMINEE, PREMIOS_VOTING } = require('../constants');
 const { saveEventImage } = require('../lib/images');
 const { slugify } = require('../lib/slugify');
 const { setPublicCache } = require('../lib/cache');
+const { collection, parseEmail, parseSource, saveSignup } = require('../lib/premiosStore');
 const { deleteMediaFile } = require('../storage');
 
 const router = express.Router();
 
-const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
-
 const nominees = () => admin.firestore().collection('premios_nominees');
-const signups = () => admin.firestore().collection('premios_signups');
 
 // Errors whose message is meant for the admin, as opposed to a Firestore failure.
 class RuleError extends Error {
@@ -127,6 +124,7 @@ router.get('/', async (req, res) => {
     setPublicCache(req, res);
     res.json({
       categories: PREMIOS_CATEGORIES,
+      voting: { ...PREMIOS_VOTING, test: req.isDevSite === true },
       nominees: snap.docs.map((doc) => toClient(doc, { withStatus: isAdmin })),
     });
   } catch {
@@ -150,30 +148,17 @@ router.delete('/nominees/:id', requireAdmin, async (req, res) => {
   }
 });
 
-// Public: "avísame cuando abra la votación". One document per email (its hash is the id);
-// the answer is the same for new and repeated emails so it doesn't reveal who signed up.
+// Public: "avísame cuando abra la votación". The answer is the same for new and repeated
+// emails, so it doesn't reveal who had already signed up.
 router.post('/signups', async (req, res) => {
   const body = req.body || {};
   // Honeypot field: real users never fill this hidden input, bots often do.
   if (body.website) return res.status(400).json({ error: 'Solicitud inválida' });
 
-  const email = text(body.email).toLowerCase();
-  if (email.length > 254 || !EMAIL_RE.test(email)) return res.status(400).json({ error: 'Escribe un correo válido' });
-  const newsletter = body.newsletter === true;
-  const source = text(body.source).toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 60) || 'directo';
-
-  const now = admin.firestore.FieldValue.serverTimestamp();
-  const ref = signups().doc(crypto.createHash('sha256').update(email).digest('hex'));
+  const email = parseEmail(body.email);
+  if (!email) return res.status(400).json({ error: 'Escribe un correo válido' });
   try {
-    await admin.firestore().runTransaction(async (tx) => {
-      const snap = await tx.get(ref);
-      if (!snap.exists) {
-        tx.set(ref, { email, newsletter, source, createdAt: now, ...(newsletter ? { newsletterAt: now } : {}) });
-      } else if (newsletter && !snap.data().newsletter) {
-        // Signing up again can add the newsletter but never removes it; the first source is kept.
-        tx.update(ref, { newsletter: true, newsletterAt: now });
-      }
-    });
+    await saveSignup(req, { email, newsletter: body.newsletter === true, source: parseSource(body.source) });
     res.status(204).end();
   } catch {
     res.status(500).json({ error: 'No se pudo guardar tu correo. Inténtalo de nuevo.' });
@@ -182,7 +167,7 @@ router.post('/signups', async (req, res) => {
 
 router.get('/signups', requireAdmin, async (req, res) => {
   try {
-    const snap = await signups().orderBy('createdAt', 'desc').get();
+    const snap = await collection(req, 'signups').orderBy('createdAt', 'desc').get();
     res.set('Cache-Control', 'private, no-store');
     res.json(snap.docs.map((doc) => {
       const d = doc.data();
@@ -190,6 +175,7 @@ router.get('/signups', requireAdmin, async (req, res) => {
         email: d.email,
         newsletter: d.newsletter === true,
         source: d.source,
+        verified: d.verified === true,
         createdAt: d.createdAt ? d.createdAt.toDate().toISOString() : null,
       };
     }));

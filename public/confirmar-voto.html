@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirma tu voto — MRGNT</title>
+<meta name="description" content="Confirmación de voto de los Premios MRGNT 2026.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="premios">
+<div class="container">
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><img src="assets/mrgnt-logo-tinta.png" alt="MRGNT" class="nav-logo"></a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <div class="nav-menu" id="nav-menu">
+    <div class="nav-links">
+      <a href="index.html#inicio" class="nav-link" data-page="inicio">Inicio</a>
+      <a href="noticias.html" class="nav-link" data-page="noticias">Noticias</a>
+      <a href="eventos.html" class="nav-link" data-page="eventos">Eventos</a>
+      <a href="artistas.html" class="nav-link" data-page="artistas">Artistas</a>
+      <a href="premios.html" class="nav-link" data-page="premios">Premios</a>
+      <a href="https://www.passline.com/eventos/mrgnt-capitulo-viii" class="nav-link" target="_blank" rel="noopener">Boletos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- CONFIRMACIÓN -->
+<section class="page-header" role="status">
+  <h1 id="confirmar-title">Confirmando tu voto…</h1>
+  <p id="confirmar-text">Un momento.</p>
+</section>
+<section class="page-content">
+  <div class="hero-actions" id="confirmar-actions" hidden>
+    <button type="button" class="btn btn-lg" id="confirmar-retry" hidden>Intentar de nuevo</button>
+    <a href="votar.html" class="btn btn-lg" id="confirmar-vote" hidden>Volver a votar</a>
+    <a href="premios.html" class="btn btn-ghost btn-lg">Los Premios</a>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <a href="index.html" class="mrgnt-logo mrgnt-logo--tinta footer-logo"><img src="assets/mrgnt-logo-tinta.png" alt="MRGNT"><span class="mrgnt-logo__leyenda">Festival de música y arte contemporáneo</span></a>
+  <div class="footer-links">
+    <a href="index.html#inicio">Inicio</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="artistas.html">Artistas</a>
+    <a href="premios.html">Premios</a>
+    <a href="convocatoria.html">Convocatoria</a>
+    <a href="privacidad.html">Aviso de privacidad</a>
+    <a href="terminos.html">Términos y condiciones</a>
+  </div>
+  <span class="footer-copy">© 2026 MRGNT</span>
+</footer>
+
+</div>
+<script src="nav.js"></script>
+<script src="confirmar-voto.js"></script>
+</body>
+</html>

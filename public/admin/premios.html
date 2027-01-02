@@ -63,6 +63,22 @@
   <div class="admin-heading"><h2>NOMINADOS</h2></div>
   <div id="nominees-list"></div>
 
+  <div class="admin-heading"><h2>VOTOS</h2></div>
+  <p class="admin-hint" id="votes-summary"></p>
+  <div id="votes-results"></div>
+  <form class="admin-form" id="annul-form">
+    <div class="admin-field">
+      <label for="annul-email">Anular o restaurar un voto</label>
+      <input class="admin-input" type="email" id="annul-email" placeholder="correo con el que votó" required>
+      <p class="admin-hint">Un voto anulado deja de contar, pero no se borra.</p>
+    </div>
+    <p class="admin-hint" id="annul-status" role="status"></p>
+    <div class="admin-form-actions">
+      <button type="submit" class="btn btn-secondary btn-md">Buscar voto</button>
+      <button type="button" class="btn btn-secondary btn-md" id="votes-download" disabled>Descargar votos (CSV)</button>
+    </div>
+  </form>
+
   <div class="admin-heading"><h2>CORREOS REGISTRADOS</h2></div>
   <p class="admin-hint" id="signups-summary"></p>
   <p class="admin-hint" id="signups-sources"></p>
